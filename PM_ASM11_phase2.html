@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Standards Comparison Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #3498db;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.6rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+        
+        nav {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 2px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        nav a i {
+            margin-right: 8px;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: var(--card-shadow);
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 15px 0 10px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .intro-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .process-doc-features {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .process-doc-features h6 {
+            color: var(--primary);
+            font-size: 1.05em;
+            margin-bottom: 10px;
+        }
+        
+        .process-doc-features ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 10px;
+            margin-bottom: 0;
+        }
+        
+        .process-doc-features li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .process-doc-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .process-doc-features strong {
+            color: var(--secondary);
+        }
+        
+        .standards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .standard-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: var(--transition);
+            background: white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+        
+        .standard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+            border-color: var(--secondary);
+        }
+        
+        .standard-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .standard-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .pmbok-icon { background: #3498db; }
+        .prince2-icon { background: #e74c3c; }
+        .iso-icon { background: #2ecc71; }
+        
+        .standard-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .standard-description {
+            color: #666;
+            margin: 10px 0;
+            font-style: italic;
+        }
+        
+        .toc-container {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .toc-container ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+        
+        .toc-container li {
+            padding: 5px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .toc-container li:last-child {
+            border-bottom: none;
+        }
+        
+        .search-container {
+            display: flex;
+            margin: 20px 0;
+        }
+        
+        #search {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        #search:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .comparison-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 200px;
+            outline: none;
+            background: white;
+        }
+        
+        select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        #comparison-result, #process-result {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .comparison-result-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .standard-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .pmbok-tag { background: #d6eaf8; color: #2980b9; }
+        .prince2-tag { background: #fadbd8; color: #c0392b; }
+        .iso-tag { background: #d5f5e3; color: #27ae60; }
+        
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .insight-card {
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .similarities { border-left: 4px solid var(--success); }
+        .differences { border-left: 4px solid var(--warning); }
+        .unique { border-left: 4px solid var(--accent); }
+        
+        .insight-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .insight-card h3 i {
+            margin-right: 10px;
+        }
+        
+        .insight-card ul {
+            padding-left: 20px;
+        }
+        
+        .insight-card li {
+            margin-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #edf7ff;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 30px;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+        
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                width: 100%;
+                justify-content: center;
+                margin: 5px 0;
+            }
+            
+            .comparison-controls {
+                flex-direction: column;
+            }
+            
+            select, .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-project-diagram"></i>
+                <h1>PM Standards Comparison Tool</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#repository"><i class="fas fa-book"></i> Standards Repository</a></li>
+                    <li><a href="#comparison"><i class="fas fa-balance-scale"></i> Comparison Engine</a></li>
+                    <li><a href="#insights"><i class="fas fa-chart-line"></i> Insights Dashboard</a></li>
+                    <li><a href="#process-generator"><i class="fas fa-cogs"></i> Process Generator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Welcome to the PM Standards Comparison Tool</h2>
+            <div class="intro-card">
+                <p>This comprehensive application helps project managers, students, and researchers explore, compare, and implement best practices from leading project management standards:</p>
+                <ul>
+                    <li><span class="highlight">PMBOK 7th Edition</span> - A principles-based approach focusing on performance domains</li>
+                    <li><span class="highlight">PRINCE2 7th Edition</span> - A process-driven methodology with defined roles</li>
+                    <li><span class="highlight">ISO 21502:2020</span> - An international standard for project management concepts</li>
+                </ul>
+            </div>
+            
+            <div class="standards-container">
+                <div class="standard-card">
+                    <div class="standard-header">
+                        <div class="standard-icon pmbok-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <h3 class="standard-title">PMBOK 7th Edition</h3>
+                            <p class="standard-description">A Guide to the Project Management Body of Knowledge</p>
+                            <p>PMI, 2021</p>
+                        </div>
+                    </div>
+                    <p>Focuses on 12 principles and 8 performance domains that guide project delivery in any context. Emphasizes value delivery, tailoring, and systems thinking.</p>
+                </div>
+                
+                <div class="standard-card">
+                    <div class="standard-header">
+                        <div class="standard-icon prince2-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div>
+                            <h3 class="standard-title">PRINCE2 7th Edition</h3>
+                            <p class="standard-description">Projects IN Controlled Environments</p>
+                            <p>PeopleCert, 2023</p>
+                        </div>
+                    </div>
+                    <p>A structured project management methodology built on 7 principles, 7 themes, and 7 processes. Provides clear roles, responsibilities, and management products.</p>
+                </div>
+                
+                <div class="standard-card">
+                    <div class="standard-header">
+                        <div class="standard-icon iso-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <h3 class="standard-title">ISO 21502:2020</h3>
+                            <p class="standard-description">Project, programme and portfolio management</p>
+                            <p>ISO, 2020</p>
+                        </div>
+                    </div>
+                    <p>An international standard providing guidance on concepts and processes for managing projects. Focuses on context, governance, and integrated practices.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="repository">
+            <h2>Standards Repository</h2>
+            <p>Search and navigate through the comprehensive content of the three project management standards. Use the search bar to find specific topics or sections.</p>
+            
+            <div class="search-container">
+                <input type="text" id="search" placeholder="Search across all standards...">
+                <button class="btn"><i class="fas fa-search"></i> Search</button>
+            </div>
+            
+            <div class="standards-container">
+                <div class="standard-card">
+                    <div class="standard-header">
+                        <div class="standard-icon pmbok-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="standard-title">PMBOK 7th Edition</h3>
+                    </div>
+                    <p><strong>Key Structure:</strong></p>
+                    <div class="toc-container">
+                        <ul>
+                            <li><strong>Section 1:</strong> Introduction (p. 1-12)</li>
+                            <li><strong>Section 2:</strong> Project Performance Domains (p. 13-130)</li>
+                            <li><strong>Section 3:</strong> Tailoring (p. 131-142)</li>
+                            <li><strong>Section 4:</strong> Models, Methods, and Artifacts (p. 143-224)</li>
+                        </ul>
+                    </div>
+                    <p><em>Focus areas: Principles, performance domains, tailoring, value delivery system</em></p>
+                </div>
+                
+                <div class="standard-card">
+                    <div class="standard-header">
+                        <div class="standard-icon prince2-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="standard-title">PRINCE2 7th Edition</h3>
+                    </div>
+                    <p><strong>Key Structure:</strong></p>
+                    <div class="toc-container">
+                        <ul>
+                            <li><strong>Principles:</strong> 7 guiding obligations (p. 19-26)</li>
+                            <li><strong>Themes:</strong> 7 aspects to manage (p. 27-130)</li>
+                            <li><strong>Processes:</strong> 7 project stages (p. 147-204)</li>
+                            <li><strong>Practices:</strong> Tailored application guidance</li>
+                        </ul>
+                    </div>
+                    <p><em>Focus areas: Business justification, defined roles, management by exception, product-based planning</em></p>
+                </div>
+                
+                <div class="standard-card">
+                    <div class="standard-header">
+                        <div class="standard-icon iso-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="standard-title">ISO 21502:2020</h3>
+                    </div>
+                    <p><strong>Key Structure:</strong></p>
+                    <div class="toc-container">
+                        <ul>
+                            <li><strong>Section 4:</strong> Project Management Concepts (p. 12-23)</li>
+                            <li><strong>Section 5:</strong> Prerequisites (p. 24-25)</li>
+                            <li><strong>Section 6:</strong> Integrated Practices (p. 26-34)</li>
+                            <li><strong>Section 7:</strong> Management Practices (p. 34-53)</li>
+                        </ul>
+                    </div>
+                    <p><em>Focus areas: Context, governance, life cycle, competencies, integrated practices</em></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison">
+            <h2>Comparison Engine</h2>
+            <p>Select a topic to compare how each standard approaches key project management concepts. The comparison includes specific references to guide your implementation.</p>
+            
+            <div class="comparison-controls">
+                <select id="topic">
+                    <option value="">Select a topic to compare...</option>
+                    <option value="risk">Risk Management</option>
+                    <option value="stakeholder">Stakeholder Engagement</option>
+                    <option value="quality">Quality Management</option>
+                    <option value="change">Change Control</option>
+                    <option value="planning">Project Planning</option>
+                    <option value="efficiency">Efficiency</option>
+                    <option value="transparency">Transparency</option>
+                    <option value="scalability">Scalability</option>
+                    <option value="knowledge">Knowledge Management</option>
+                </select>
+                <button class="btn" onclick="compareStandards()"><i class="fas fa-balance-scale"></i> Compare Standards</button>
+            </div>
+            
+            <div id="comparison-result">
+                <p class="intro-card">Select a topic from the dropdown and click "Compare Standards" to see a detailed comparison across all three standards.</p>
+            </div>
+        </section>
+
+        <section id="insights">
+            <h2>Insights Dashboard</h2>
+            <p>Discover key similarities, differences, and unique elements across the standards to inform your project management approach.</p>
+            
+            <div class="insights-grid">
+                <div class="insight-card similarities">
+                    <h3><i class="fas fa-check-circle"></i> Key Similarities</h3>
+                    <ul>
+                        <li>All emphasize stakeholder management as critical to project success</li>
+                        <li>Risk management is a common theme across all standards</li>
+                        <li>All recognize the importance of quality management processes</li>
+                        <li>Each standard acknowledges the need for tailoring approaches</li>
+                        <li>Focus on delivering value to the organization and stakeholders</li>
+                    </ul>
+                </div>
+                
+                <div class="insight-card differences">
+                    <h3><i class="fas fa-exchange-alt"></i> Key Differences</h3>
+                    <ul>
+                        <li>PMBOK focuses on performance domains, PRINCE2 on processes, ISO on concepts</li>
+                        <li>PRINCE2 has a stronger emphasis on business case justification</li>
+                        <li>PMBOK provides more detailed guidance on tailoring approaches</li>
+                        <li>ISO standards are more concise and principle-based</li>
+                        <li>PRINCE2 defines specific roles and responsibilities</li>
+                    </ul>
+                </div>
+                
+                <div class="insight-card unique">
+                    <h3><i class="fas fa-star"></i> Unique Elements</h3>
+                    <ul>
+                        <li><strong>PMBOK:</strong> Detailed models, methods, and artifacts (p. 143-224)</li>
+                        <li><strong>PRINCE2:</strong> Defined project roles and responsibilities structure (p. 57-72)</li>
+                        <li><strong>ISO:</strong> Strong focus on project context and concepts (p. 12-15)</li>
+                        <li><strong>PMBOK:</strong> Systems for Value Delivery framework</li>
+                        <li><strong>PRINCE2:</strong> Management by exception principle</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Organizational Benefits Comparison</h3>
+            <p>The following table compares how each standard supports key organizational benefits:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Benefit</th>
+                        <th>PMBOK 7th Edition</th>
+                        <th>PRINCE2 7th Edition</th>
+                        <th>ISO 21502:2020</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Efficiency</strong><br>Standardized processes help avoid redundant tasks and increase overall efficiency.</td>
+                        <td>System for Value Delivery (p. 39-43); Project Management Principles (p. 53-91); Tailoring Based on Context (p. 75-78).</td>
+                        <td>Defined Practices (p. 1); Management Products (pp. 4-5); Tailoring for Purpose (p. 2).</td>
+                        <td>Clause 5 (p. 16-17); Project Office (p. 24-25); Planning (p. 27-28).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quality</strong><br>Consistent quality standards lead to better project outcomes.</td>
+                        <td>Build Quality into Processes and Deliverables (p. 79-81); Quality Dimensions (p. 79-80); Measurement Performance Domain (p. 22).</td>
+                        <td>Product-Based Planning (p. 107); Quality Practice (Chapter 8, pp. 81-82); Quality Register (p. 86).</td>
+                        <td>Quality Management (p. 37-38).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transparency</strong><br>Everyone involved has a clear view of project progress.</td>
+                        <td>Stakeholder Performance Domain (p. 20); Stewardship Principle (p. 56-59); Information Flow (p. 42-43).</td>
+                        <td>Defined Roles and Responsibilities (pp. 31-34, 45); Project Logs and Registers (pp. 3, 5-6); Progress Practice (p. 138).</td>
+                        <td>Project organization and roles (p. 9-15); Managing project performance (p. 22-23); Reporting (p. 42).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Risk Reduction</strong><br>Potential risks can be identified early and mitigated.</td>
+                        <td>Optimize Risk Responses (p. 84-86); Uncertainty Performance Domain (p. 22); Systems Thinking (p. 68-71).</td>
+                        <td>Risk Practice (Chapter 9, p. 107); Risk Register (p. 115); Early Escalation (p. 101, 109).</td>
+                        <td>Risk Management (p. 34-35).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scalability</strong><br>Standards make projects easier to scale and adapt.</td>
+                        <td>Tailoring Based on Context (p. 76-78); Development Approach and Life Cycle (p. 20-21); Embrace Adaptability and Resiliency (p. 86-89).</td>
+                        <td>Tailor to Suit the Project Principle (p. 2); Examples of Scaling (p. 67, 77, 43).</td>
+                        <td>Scope (Clause 1, p. 1); Project Life Cycle (p. 9); Overview (p. 18).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Phase 1 generator removed - Using the enhanced Phase 2 Process Generator instead -->
+    </main>
+
+    <div class="footer">
+        <p>PM Standards Comparison Tool - Academic Project</p>
+        <p>References: PMBOK 7th Edition, PRINCE2 7th Edition, ISO 21502:2020</p>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                // Remove active class from all links
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Scroll to target element
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Set active link on page load
+        window.addEventListener('load', function() {
+            const currentHash = window.location.hash || '#home';
+            document.querySelector(`nav a[href="${currentHash}"]`).classList.add('active');
+        });
+
+        // Add this to your script section
+function navigateToSection(standard, section) {
+    // Create section IDs based on standard and section names
+    const sectionId = `${standard.toLowerCase().replace(/\s+/g, '-')}-${section.toLowerCase().replace(/\s+/g, '-')}`;
+    
+    // Check if section element exists, if not we need to create it
+    let sectionElement = document.getElementById(sectionId);
+    
+    if (!sectionElement) {
+        // In a real implementation, this would navigate to or load the appropriate content
+        alert(`Navigating to ${standard} - ${section}`);
+        
+        // For demonstration, we'll scroll to the repository section
+        document.querySelector('#repository').scrollIntoView({
+            behavior: 'smooth'
+        });
+    } else {
+        // If the element exists, scroll to it
+        sectionElement.scrollIntoView({
+            behavior: 'smooth'
+        });
+    }
+}
+
+// Function to enhance comparison results with deep links
+function enhanceComparisonWithDeepLinks() {
+    // Get all comparison result items
+    const comparisonItems = document.querySelectorAll('.comparison-result-item');
+    
+    comparisonItems.forEach(item => {
+        // Get the standard name from the tag
+        const standardTag = item.querySelector('.standard-tag');
+        if (!standardTag) return;
+        
+        const standardName = standardTag.textContent;
+        
+        // Find all references in the text (e.g., "Quality Performance Domain (p. 22)")
+        const content = item.querySelector('p');
+        if (!content) return;
+        
+        // Replace references with clickable links
+        const enhancedText = content.innerHTML.replace(
+            /(\w+\s*\w*)\s+(\(\w+\.\s*\d+(?:-\d+)?\))/g, 
+            '<a href="#" class="section-link" data-standard="' + standardName + '" data-section="$1">$1 $2</a>'
+        );
+        
+        content.innerHTML = enhancedText;
+    });
+    
+    // Add click event listeners to all section links
+    document.querySelectorAll('.section-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToSection(
+                this.getAttribute('data-standard'),
+                this.getAttribute('data-section')
+            );
+        });
+    });
+}
+
+// Call this function after comparison results are displayed
+document.addEventListener('DOMContentLoaded', function() {
+    // Modify the compareStandards function to call enhanceComparisonWithDeepLinks
+    const originalCompareStandards = compareStandards;
+    window.compareStandards = function() {
+        originalCompareStandards();
+        enhanceComparisonWithDeepLinks();
+    };
+});
+
+// Add this to your script section
+// Bookmark functionality
+function addBookmarkFeature() {
+    // Create bookmark UI
+    const bookmarkHTML = `
+        <section id="bookmarks">
+            <h2>My Bookmarks</h2>
+            <p>Save important sections for quick access.</p>
+            
+            <div id="bookmarks-list">
+                <p class="intro-card">You haven't saved any bookmarks yet. Click the bookmark icon next to any section to save it here.</p>
+            </div>
+        </section>
+    `;
+    
+    // Insert bookmark section before the footer
+    document.querySelector('.footer').insertAdjacentHTML('beforebegin', bookmarkHTML);
+    
+    // Add bookmark link to navigation
+    const bookmarkNavLink = `<li><a href="#bookmarks"><i class="fas fa-bookmark"></i> Bookmarks</a></li>`;
+    document.querySelector('nav ul').insertAdjacentHTML('beforeend', bookmarkNavLink);
+    
+    // Add bookmark buttons to all sections
+    document.querySelectorAll('section > h2, section > h3').forEach(heading => {
+        // Skip the bookmarks section itself
+        if (heading.parentElement.id === 'bookmarks') return;
+        
+        const sectionId = heading.parentElement.id + '-' + heading.textContent.toLowerCase().replace(/\s+/g, '-');
+        heading.id = sectionId;
+        
+        const bookmarkButton = document.createElement('a');
+        bookmarkButton.href = '#';
+        bookmarkButton.className = 'bookmark-btn';
+        bookmarkButton.innerHTML = '<i class="far fa-bookmark"></i>';
+        bookmarkButton.setAttribute('data-section-id', sectionId);
+        bookmarkButton.setAttribute('data-title', heading.textContent);
+        bookmarkButton.setAttribute('title', 'Bookmark this section');
+        bookmarkButton.style.marginLeft = '10px';
+        bookmarkButton.style.fontSize = '0.8em';
+        bookmarkButton.style.color = 'var(--secondary)';
+        
+        heading.appendChild(bookmarkButton);
+    });
+    
+    // Add bookmark styling
+    const style = document.createElement('style');
+    style.textContent = `
+        .bookmark-active {
+            color: var(--accent) !important;
+        }
+        
+        .bookmark-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: #fff;
+            transition: var(--transition);
+        }
+        
+        .bookmark-item:hover {
+            box-shadow: var(--card-shadow);
+            transform: translateY(-2px);
+        }
+        
+        .bookmark-item-title {
+            font-weight: 600;
+        }
+        
+        .bookmark-actions {
+            display: flex;
+            gap: 10px;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Event delegation for bookmark buttons
+    document.addEventListener('click', function(e) {
+        // Handle bookmark button clicks
+        if (e.target.closest('.bookmark-btn')) {
+            e.preventDefault();
+            const btn = e.target.closest('.bookmark-btn');
+            toggleBookmark(
+                btn.getAttribute('data-section-id'),
+                btn.getAttribute('data-title')
+            );
+        }
+        
+        // Handle bookmark removal
+        if (e.target.closest('.remove-bookmark')) {
+            e.preventDefault();
+            const btn = e.target.closest('.remove-bookmark');
+            removeBookmark(btn.getAttribute('data-section-id'));
+        }
+        
+        // Handle bookmark navigation
+        if (e.target.closest('.go-to-bookmark')) {
+            e.preventDefault();
+            const btn = e.target.closest('.go-to-bookmark');
+            document.getElementById(btn.getAttribute('data-section-id')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    });
+    
+    // Load bookmarks on page load
+    loadBookmarks();
+}
+
+// Toggle bookmark
+function toggleBookmark(sectionId, title) {
+    const bookmarks = JSON.parse(localStorage.getItem('pm-bookmarks') || '[]');
+    const bookmarkBtn = document.querySelector(`.bookmark-btn[data-section-id="${sectionId}"]`);
+    
+    // Check if already bookmarked
+    const existingIndex = bookmarks.findIndex(b => b.id === sectionId);
+    
+    if (existingIndex >= 0) {
+        // Remove bookmark
+        bookmarks.splice(existingIndex, 1);
+        bookmarkBtn.innerHTML = '<i class="far fa-bookmark"></i>';
+        bookmarkBtn.classList.remove('bookmark-active');
+    } else {
+        // Add bookmark
+        bookmarks.push({
+            id: sectionId,
+            title: title,
+            timestamp: new Date().toISOString()
+        });
+        bookmarkBtn.innerHTML = '<i class="fas fa-bookmark"></i>';
+        bookmarkBtn.classList.add('bookmark-active');
+    }
+    
+    // Save to localStorage
+    localStorage.setItem('pm-bookmarks', JSON.stringify(bookmarks));
+    
+    // Refresh bookmarks list
+    loadBookmarks();
+}
+
+// Remove bookmark
+function removeBookmark(sectionId) {
+    const bookmarks = JSON.parse(localStorage.getItem('pm-bookmarks') || '[]');
+    const updatedBookmarks = bookmarks.filter(b => b.id !== sectionId);
+    
+    // Update localStorage
+    localStorage.setItem('pm-bookmarks', JSON.stringify(updatedBookmarks));
+    
+    // Update bookmark button visual state
+    const bookmarkBtn = document.querySelector(`.bookmark-btn[data-section-id="${sectionId}"]`);
+    if (bookmarkBtn) {
+        bookmarkBtn.innerHTML = '<i class="far fa-bookmark"></i>';
+        bookmarkBtn.classList.remove('bookmark-active');
+    }
+    
+    // Refresh bookmarks list
+    loadBookmarks();
+}
+
+// Load and display bookmarks
+function loadBookmarks() {
+    const bookmarks = JSON.parse(localStorage.getItem('pm-bookmarks') || '[]');
+    const bookmarksList = document.getElementById('bookmarks-list');
+    
+    if (bookmarks.length === 0) {
+        bookmarksList.innerHTML = '<p class="intro-card">You haven\'t saved any bookmarks yet. Click the bookmark icon next to any section to save it here.</p>';
+        return;
+    }
+    
+    let html = '';
+    bookmarks.forEach(bookmark => {
+        html += `
+            <div class="bookmark-item">
+                <div class="bookmark-item-title">${bookmark.title}</div>
+                <div class="bookmark-actions">
+                    <a href="#" class="btn go-to-bookmark" data-section-id="${bookmark.id}" title="Go to section">
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#" class="btn remove-bookmark" data-section-id="${bookmark.id}" title="Remove bookmark">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+        `;
+        
+        // Update bookmark button visual state
+        const bookmarkBtn = document.querySelector(`.bookmark-btn[data-section-id="${bookmark.id}"]`);
+        if (bookmarkBtn) {
+            bookmarkBtn.innerHTML = '<i class="fas fa-bookmark"></i>';
+            bookmarkBtn.classList.add('bookmark-active');
+        }
+    });
+    
+    bookmarksList.innerHTML = html;
+}
+
+// Initialize bookmarking when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+    addBookmarkFeature();
+    
+    });
+
+
+        
+        // Add this function to your existing script section
+function searchStandards() {
+    const searchTerm = document.getElementById('search').value.toLowerCase().trim();
+    
+    if (!searchTerm) {
+        alert("Please enter a search term");
+        return;
+    }
+    
+    // Create a container for search results
+    let resultsHTML = `<h3>Search Results for "${searchTerm}"</h3>`;
+    let resultsCount = 0;
+    
+    // Define content to search through (in a real implementation, this would be your full content)
+    const searchableContent = [
+        {
+            standard: "PMBOK 7th Edition",
+            sections: [
+                { title: "Introduction", content: "Introduction to the PMBOK Guide 7th Edition focusing on principles and domains.", page: "1-12" },
+                { title: "Project Performance Domains", content: "Stakeholders, Team, Development Approach, Planning, Project Work, Delivery, Measurement, Uncertainty.", page: "13-130" },
+                { title: "Tailoring", content: "Tailoring the project based on context, size, and industry.", page: "131-142" },
+                { title: "Models, Methods, and Artifacts", content: "Tools and techniques for project management practice.", page: "143-224" }
+            ],
+            icon: "pmbok-icon"
+        },
+        {
+            standard: "PRINCE2 7th Edition",
+            sections: [
+                { title: "Principles", content: "Universal, self-validating principles: business justification, learn from experience, defined roles and responsibilities.", page: "19-26" },
+                { title: "Themes", content: "Business Case, Organization, Quality, Plans, Risk, Change, Progress.", page: "27-130" },
+                { title: "Processes", content: "Starting up, Initiating, Directing, Controlling, Managing delivery, Managing boundaries, Closing.", page: "147-204" },
+                { title: "Practices", content: "Applying PRINCE2 in different contexts and industries.", page: "205-230" }
+            ],
+            icon: "prince2-icon"
+        },
+        {
+            standard: "ISO 21502:2020",
+            sections: [
+                { title: "Project Management Concepts", content: "Key concepts including governance, life cycle, and stakeholders.", page: "12-23" },
+                { title: "Prerequisites", content: "Requirements needed before starting project management activities.", page: "24-25" },
+                { title: "Integrated Practices", content: "Planning, benefits management, scope, resources, schedule, cost.", page: "26-34" },
+                { title: "Management Practices", content: "Risk, quality, stakeholders, change, issues, and performance.", page: "34-53" }
+            ],
+            icon: "iso-icon"
+        }
+    ];
+    
+    // Search through content
+    searchableContent.forEach(standard => {
+        let standardResults = [];
+        
+        standard.sections.forEach(section => {
+            // Search in title and content
+            if (section.title.toLowerCase().includes(searchTerm) || 
+                section.content.toLowerCase().includes(searchTerm)) {
+                
+                // Highlight the search term in content
+                const highlightedContent = section.content.replace(
+                    new RegExp(searchTerm, 'gi'),
+                    match => `<span class="highlight">${match}</span>`
+                );
+                
+                standardResults.push({
+                    title: section.title,
+                    content: highlightedContent,
+                    page: section.page
+                });
+            }
+        });
+        
+        // If there are results for this standard, add them to the results HTML
+        if (standardResults.length > 0) {
+            resultsHTML += `
+                <div class="comparison-result-item">
+                    <span class="standard-tag ${standard.icon}">${standard.standard}</span>
+                    <ul>
+            `;
+            
+            standardResults.forEach(result => {
+                resultsHTML += `
+                    <li>
+                        <strong>${result.title}</strong> (p. ${result.page})
+                        <p>${result.content}</p>
+                        <a href="#" class="deep-link" data-standard="${standard.standard}" data-section="${result.title}">
+                            <i class="fas fa-link"></i> Jump to section
+                        </a>
+                    </li>
+                `;
+            });
+            
+            resultsHTML += `
+                    </ul>
+                </div>
+            `;
+            
+            resultsCount += standardResults.length;
+        }
+    });
+    
+    // Display results
+    if (resultsCount > 0) {
+        resultsHTML += `<p class="intro-card">${resultsCount} result(s) found for "${searchTerm}"</p>`;
+    } else {
+        resultsHTML = `<p class="intro-card">No results found for "${searchTerm}". Try different keywords or check spelling.</p>`;
+    }
+    
+    // Create a results container if it doesn't exist
+    let searchResultsContainer = document.getElementById('search-results');
+    if (!searchResultsContainer) {
+        searchResultsContainer = document.createElement('div');
+        searchResultsContainer.id = 'search-results';
+        document.getElementById('repository').appendChild(searchResultsContainer);
+    }
+    
+    searchResultsContainer.innerHTML = resultsHTML;
+    
+    // Add event listeners for deep links
+    document.querySelectorAll('.deep-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToSection(
+                this.getAttribute('data-standard'),
+                this.getAttribute('data-section')
+            );
+        });
+    });
+}
+
+// Update the search button's onclick event
+document.querySelector('.search-container .btn').setAttribute('onclick', 'searchStandards()');
+
+        function compareStandards() {
+            const topic = document.getElementById('topic').value;
+            let result = '';
+            if (topic === 'risk') {
+                result = `
+                    <h3>Risk Management Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p>Covered in <strong>Uncertainty Performance Domain</strong> (p. 22). <strong>Optimize Risk Responses</strong> (p. 84-86): Continuous evaluation of opportunities and threats. <strong>Systems Thinking</strong> (p. 68-71): Early consideration of uncertainty and risk.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p><strong>Risk practice</strong> (p. 101-118). Emphasizes identifying, assessing, and controlling risks throughout the project. Uses a <strong>Risk Register</strong> (p. 115) to track and manage risks.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Risk Management</strong> (7.8, p. 34-35). Includes identifying, assessing, treating, and controlling risks as an integrated practice.</p>
+                    </div>
+                `;
+            } else if (topic === 'stakeholder') {
+                result = `
+                    <h3>Stakeholder Engagement Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p><strong>Stakeholder Performance Domain</strong> (p. 20). Focuses on effective engagement, communication, and relationship building throughout the project lifecycle.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p>Integrated in <strong>Organizing practice</strong> (p. 57-72) and <strong>People chapter</strong> (p. 27-42). Defines specific roles like Senior User and Project Board for stakeholder management.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Stakeholder engagement</strong> (7.12, p. 47-48). Emphasizes managing stakeholders and communication as critical project practices.</p>
+                    </div>
+                `;
+            } else if (topic === 'quality') {
+                result = `
+                    <h3>Quality Management Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p><strong>Build Quality into Processes and Deliverables</strong> (p. 79-81). Covered in <strong>Delivery Performance Domain</strong> (p. 22) and <strong>Measurement Performance Domain</strong> (p. 22).</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p><strong>Quality practice</strong> (p. 73-84). Defines quality management approach and uses a <strong>Quality Register</strong> (p. 86) to track quality criteria.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Quality Management</strong> (7.11, p. 37-38). Includes quality planning, assurance, and control as integrated practices.</p>
+                    </div>
+                `;
+            } else if (topic === 'change') {
+                result = `
+                    <h3>Change Control Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p><strong>Enable Change</strong> (p. 89-91). Handled in <strong>Planning Performance Domain</strong> (p. 49-66) and <strong>Project Work</strong> (p. 21-22) as part of adaptive approaches.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p><strong>Issues practice</strong> (p. 119-130). Includes formal change control procedures and an <strong>Issue Register</strong> to manage changes and issues.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Change control</strong> (7.10, p. 44-45). Integrated with <strong>issues management</strong> (7.9, p. 43-44) as part of project control processes.</p>
+                    </div>
+                `;
+            } else if (topic === 'planning') {
+                result = `
+                    <h3>Project Planning Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p><strong>Planning Performance Domain</strong> (p. 49-66). Emphasizes adaptive, iterative planning. <strong>Tailoring Based on Context</strong> (p. 75-78) allows for flexible approaches.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p><strong>Plans practice</strong> (p. 85-100). Uses <strong>product-based planning</strong> to define deliverables and associated activities.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Planning</strong> (7.2, p. 27-28). Emphasizes collaborative and iterative planning as an integrated practice.</p>
+                    </div>
+                `;
+            } else if (topic === 'efficiency') {
+                result = `
+                    <h3>Efficiency Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p><strong>System for Value Delivery</strong> (p. 39-43); <strong>Project Management Principles</strong> (p. 53-91); <strong>Tailoring Based on Context</strong> (p. 75-78).</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p><strong>Defined Practices</strong> (p. 1); <strong>Management Products</strong> (pp. 4-5); <strong>Tailoring for Purpose</strong> (p. 2).</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Clause 5</strong> (p. 16-17); <strong>Project Office</strong> (p. 24-25); <strong>Planning</strong> (p. 27-28).</p>
+                    </div>
+                `;
+            } else if (topic === 'transparency') {
+                result = `
+                    <h3>Transparency Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p><strong>Stakeholder Performance Domain</strong> (p. 20); <strong>Stewardship Principle</strong> (p. 56-59); <strong>Information Flow</strong> (p. 42-43).</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p><strong>Defined Roles and Responsibilities</strong> (pp. 31-34, 45); <strong>Project Logs and Registers</strong> (pp. 3, 5-6); <strong>Progress Practice</strong> (p. 138).</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Project organization and roles</strong> (p. 9-15); <strong>Managing project performance</strong> (p. 22-23); <strong>Reporting</strong> (p. 42).</p>
+                    </div>
+                `;
+            } else if (topic === 'scalability') {
+                result = `
+                    <h3>Scalability Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p><strong>Tailoring Based on Context</strong> (p. 76-78); <strong>Development Approach and Life Cycle</strong> (p. 20-21); <strong>Embrace Adaptability and Resiliency</strong> (p. 86-89).</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p><strong>Tailor to Suit the Project Principle</strong> (p. 2); <strong>Examples of Scaling</strong> (p. 67, 77, 43).</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Scope</strong> (Clause 1, p. 1); <strong>Project Life Cycle</strong> (p. 9); <strong>Overview</strong> (p. 18).</p>
+                    </div>
+                `;
+            } else if (topic === 'knowledge') {
+                result = `
+                    <h3>Knowledge Management Comparison</h3>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag pmbok-tag">PMBOK 7th Edition</span>
+                        <p><strong>Project Environment</strong> (p. 48-49); <strong>Collaborative Project Team Environment</strong> (p. 59-62); <strong>Enable Change</strong> (p. 89-91).</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag prince2-tag">PRINCE2 7th Edition</span>
+                        <p><strong>Learn from Experience Principle</strong>; <strong>Lessons Log</strong> (p. 6); <strong>Standardized Documentation</strong>.</p>
+                    </div>
+                    <div class="comparison-result-item">
+                        <span class="standard-tag iso-tag">ISO 21502:2020</span>
+                        <p><strong>Lessons Learned</strong> (p. 44-45).</p>
+                    </div>
+                `;
+            } else {
+                result = '<p class="intro-card">Please select a topic to compare.</p>';
+            }
+            document.getElementById('comparison-result').innerHTML = result;
+        }
+
+        // Add to your script section
+
+function enhanceProcessGenerator() {
+    // Update the process generator UI with more detailed inputs
+    const processGeneratorHTML = `
+    <section id="process-generator">
+        <h2>Phase 2: Process Proposal & Tailoring</h2>
+        <p>Using insights from Phase 1, we've designed end-to-end project processes for three specific scenarios. These processes integrate best practices from PMBOK 7, PRINCE2 and ISO 21502 standards, tailored to the unique requirements of each project type.</p>
+        
+        <div class="intro-card">
+            <p><strong>Each process design includes:</strong></p>
+            <ul>
+                <li>Specific citations to PMBOK, PRINCE2, and ISO 21502 standards</li>
+                <li>Clearly defined phases, key activities, roles, and deliverables</li>
+                <li>Decision gates for appropriate project governance</li>
+                <li>Detailed justification for tailoring choices</li>
+                <li>Visual process flow diagrams</li>
+            </ul>
+        </div>
+        
+        <div class="generator-form">
+            <div class="form-group">
+                <label for="project-type">Select Project Scenario:</label>
+                <select id="project-type" class="form-control">
+                    <option value="software">Custom Software Development (6 months, 7-person team)</option>
+                    <option value="innovation">Innovative Product Development (R&D-heavy, 1 year)</option>
+                    <option value="government">Large Government Project (Civil/Electrical/IT, 2 years)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="key-constraints">Key Constraints (select all that apply):</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="constraints" value="time" checked> Time</label>
+                    <label><input type="checkbox" name="constraints" value="cost"> Cost</label>
+                    <label><input type="checkbox" name="constraints" value="scope" checked> Scope</label>
+                    <label><input type="checkbox" name="constraints" value="quality"> Quality</label>
+                    <label><input type="checkbox" name="constraints" value="risk"> Risk</label>
+                    <label><input type="checkbox" name="constraints" value="compliance"> Compliance/Regulation</label>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="generateDetailedProcess(); return false;"><i class="fas fa-cogs"></i> Generate Process Design</button>
+        </div>
+        
+        <div id="process-result"></div>
+    </section>`;
+
+    // Find the existing process generator section or append to main
+    const existingSection = document.getElementById('process-generator');
+    if (existingSection) {
+        existingSection.outerHTML = processGeneratorHTML;
+    } else {
+        document.querySelector('main').insertAdjacentHTML('beforeend', processGeneratorHTML);
+    }
+    
+    // Add direct event listener to the generate button
+    setTimeout(() => {
+        const generateBtn = document.querySelector('#process-generator .btn');
+        if (generateBtn) {
+            generateBtn.addEventListener('click', function() {
+                generateDetailedProcess();
+                return false;
+            });
+        }
+    }, 200);
+
+    // Add styling for the enhanced generator
+    const style = document.createElement('style');
+    style.textContent = `
+        .generator-form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+        }
+        
+        .checkbox-group input {
+            margin-right: 8px;
+        }
+        
+        .process-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .process-phase {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f9ff;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .citation {
+            font-size: 0.85em;
+            color: #555;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #f5f5f5;
+            margin-right: 6px;
+            white-space: nowrap;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.1);
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        
+        .citation:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        
+        .citation.pmbok {
+            background: #e1f0fa;
+            color: #1f618d;
+            border-color: #2980b9;
+        }
+        
+        .citation.prince2 {
+            background: #fdedec;
+            color: #922b21;
+            border-color: #c0392b;
+        }
+        
+        .citation.iso {
+            background: #e9f7ef;
+            color: #1e8449;
+            border-color: #27ae60;
+        }
+        
+        .process-diagram {
+            width: 100%;
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            overflow-x: auto;
+        }
+        
+        .tailoring-justification {
+            background: #fffbf0;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .activity-table th, .activity-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-table th {
+            background: linear-gradient(to bottom, #2c3e50, #34495e);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Column-specific styling */
+        .activity-table td:nth-child(1) {
+            background-color: #f0f5fa; /* Light blue for activities */
+            font-weight: 500;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .activity-table td:nth-child(2) {
+            background-color: #f0f9f0; /* Light green for deliverables */
+            font-style: italic;
+            color: #2d4a33;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .activity-table td:nth-child(3) {
+            background-color: #fffbf0; /* Light amber for references */
+            border-left: 4px solid #f39c12;
+        }
+        
+        /* Add hover effect to rows */
+        .activity-table tr:hover td {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        /* Alternating row colors */
+        .activity-table tr:nth-child(even) td {
+            background-color: rgba(236, 240, 241, 0.3);
+        }
+        
+        .activity-explanation {
+            margin: 15px 0 25px 0;
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .activity-explanation h6 {
+            font-size: 1.05em;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .activity-explanation ul {
+            margin-bottom: 0;
+        }
+        
+        .activity-explanation li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .activity-explanation strong {
+            color: var(--secondary);
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            background: #f0f0f0;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .citation {
+            font-size: 0.85em;
+            color: #555;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #f5f5f5;
+            margin-right: 6px;
+            white-space: nowrap;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.1);
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        
+        .citation:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        
+        .citation.pmbok {
+            background: #e1f0fa;
+            color: #1f618d;
+            border-color: #2980b9;
+        }
+        
+        .citation.prince2 {
+            background: #fdedec;
+            color: #922b21;
+            border-color: #c0392b;
+        }
+        
+        .citation.iso {
+            background: #e9f7ef;
+            color: #1e8449;
+            border-color: #27ae60;
+        }
+        
+        .decision-gate {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f1f1f1;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+        }
+        
+        .roles-container {
+            margin-bottom: 15px;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// Custom Software Development Process
+function generateSoftwareDevelopmentProcess(complexity, duration, teamSize, constraints) {
+    // Process configuration based on inputs
+    const isAgile = complexity !== 'high' && duration === 'short' && teamSize === 'small';
+    const needsGovernance = constraints.includes('compliance') || complexity === 'high';
+    
+    let html = `
+        <div class="process-result-container">
+            <h3>Custom Software Development Process</h3>
+            <p class="intro-card">This lightweight process is optimized for speed and flexibility, designed for well-defined requirements, 
+            less than 6 months duration, and a team of fewer than 7 members.</p>
+            
+            <div class="process-diagram">
+                <h4>Process Overview</h4>
+                <div class="diagram-container" id="software-process-diagram">
+                    <!-- Diagram will be rendered here -->
+                </div>
+            </div>
+            
+            <div class="tailoring-justification">
+                <h4>Tailoring Approach</h4>
+                <p>This process is tailored using:</p>
+                <ul>
+                    <li><span class="citation pmbok">PMBOK 7</span> Delivery Performance Domain (p.95-102) - Focuses on iterative delivery for software</li>
+                    <li><span class="citation prince2">PRINCE2</span> Tailoring principles (p.25-26) - Simplifying governance for small teams</li>
+                    <li><span class="citation iso">ISO 21502</span> Progressive elaboration principles (p.15-17) - Adapting requirements process</li>
+                </ul>
+                <p>Key tailoring decisions:</p>
+                <ul>
+                    <li>Reduced documentation requirements ${isAgile ? 'using agile artifacts' : 'while maintaining traceability'}</li>
+                    <li>${needsGovernance ? 'Lightweight but compliant governance structure' : 'Minimal governance overhead'}</li>
+                    <li>Frequent delivery cycles with integrated testing</li>
+                </ul>
+            </div>
+            
+            <div class="process-phases">
+                <h4>Process Phases and Activities</h4>
+                
+                <div class="process-phase">
+                    <h5>1. Initiation & Planning <span class="citation pmbok">PMBOK 7: pp.67-78</span> <span class="citation prince2">PRINCE2: pp.147-159</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Project Manager</span>
+                        <span class="role-badge">Product Owner</span>
+                        <span class="role-badge">Technical Lead</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Requirements Workshop</td>
+                                <td>User Stories / Requirements Document</td>
+                                <td>2-3 days</td>
+                                <td><span class="citation pmbok">PMBOK: Planning Domain, p.72</span></td>
+                            </tr>
+                            <tr>
+                                <td>Architecture Planning</td>
+                                <td>Solution Design Document</td>
+                                <td>3-5 days</td>
+                                <td><span class="citation iso">ISO 21502: 6.4.2, p.18</span></td>
+                            </tr>
+                            <tr>
+                                <td>Team Formation</td>
+                                <td>Team Charter, RACI Matrix</td>
+                                <td>2-3 days</td>
+                                <td><span class="citation pmbok">PMBOK: Team Domain, p.58</span></td>
+                            </tr>
+                            <tr>
+                                <td>Risk Assessment Workshop</td>
+                                <td>Risk Register, Mitigation Plan</td>
+                                <td>1-2 days</td>
+                                <td><span class="citation prince2">PRINCE2: Risk Theme, p.105</span></td>
+                            </tr>
+                            <tr>
+                                <td>Stakeholder Analysis</td>
+                                <td>Stakeholder Register, Engagement Plan</td>
+                                <td>2-3 days</td>
+                                <td><span class="citation pmbok">PMBOK: Stakeholder Domain, p.79</span></td>
+                            </tr>
+                            <tr>
+                                <td>Project Budget Development</td>
+                                <td>Cost Baseline, Funding Requirements</td>
+                                <td>3-5 days</td>
+                                <td><span class="citation iso">ISO 21502: 6.5.2, p.20</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Activity Breakdown:</h6>
+                        <ul>
+                            <li><strong>Requirements Workshop:</strong> Collaborative sessions with stakeholders to identify, analyze, and document product requirements and user needs, ensuring alignment with business objectives.</li>
+                            <li><strong>Architecture Planning:</strong> Technical design sessions to establish the overall system structure, technology stack, and integration approach, ensuring scalability and performance requirements are met.</li>
+                            <li><strong>Team Formation:</strong> Structured process to assemble the right team with needed skills, establish working agreements, and clarify roles and responsibilities using RACI methodology.</li>
+                            <li><strong>Risk Assessment Workshop:</strong> Structured identification of potential project risks, collaborative evaluation of impact and probability, and development of appropriate response strategies.</li>
+                            <li><strong>Stakeholder Analysis:</strong> Systematic identification and categorization of all project stakeholders, assessment of their interests and influence, and planning for appropriate engagement throughout the project.</li>
+                            <li><strong>Project Budget Development:</strong> Detailed estimation of all project costs, creation of cost baseline, and planning for funding allocations across project phases.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="decision-gate">
+                        <strong>Decision Gate:</strong> Project Approval (Go/No-Go)
+                    </div>
+                </div>
+                
+                <div class="process-phase">
+                    <h5>2. Development & Testing <span class="citation pmbok">PMBOK 7: pp.95-102</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Developers</span>
+                        <span class="role-badge">Testers</span>
+                        <span class="role-badge">Technical Lead</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>${isAgile ? 'Sprint Planning' : 'Development Planning'}</td>
+                                <td>${isAgile ? 'Sprint Backlog' : 'Work Breakdown Structure'}</td>
+                                <td>4-8 hours</td>
+                                <td><span class="citation pmbok">PMBOK: Delivery Domain, p.96</span></td>
+                            </tr>
+                            <tr>
+                                <td>Iterative Development</td>
+                                <td>Code Repositories, Working Features</td>
+                                <td>2-4 weeks per iteration</td>
+                                <td><span class="citation pmbok">PMBOK: Development Approach Domain, p.49</span></td>
+                            </tr>
+                            <tr>
+                                <td>Unit & Integration Testing</td>
+                                <td>Test Reports, Code Coverage Metrics</td>
+                                <td>Ongoing (20-30% of dev time)</td>
+                                <td><span class="citation iso">ISO 21502: 6.10, p.27</span></td>
+                            </tr>
+                            <tr>
+                                <td>Code Reviews</td>
+                                <td>Review Documentation, Quality Metrics</td>
+                                <td>1-2 hours per feature</td>
+                                <td><span class="citation pmbok">PMBOK: Quality Domain, p.85</span></td>
+                            </tr>
+                            <tr>
+                                <td>Daily Coordination</td>
+                                <td>Status Updates, Impediment Log</td>
+                                <td>15-30 minutes daily</td>
+                                <td><span class="citation prince2">PRINCE2: Controls, p.83</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Development Activities Detail:</h6>
+                        <ul>
+                            <li><strong>${isAgile ? 'Sprint Planning' : 'Development Planning'}:</strong> Structured planning sessions to prioritize work items, estimate effort, and establish clear acceptance criteria for the upcoming development cycle.</li>
+                            <li><strong>Iterative Development:</strong> Progressive building of working software through short cycles that continuously incorporate feedback and refinement to ensure alignment with requirements.</li>
+                            <li><strong>Unit & Integration Testing:</strong> Systematic verification of individual components and their interactions to ensure technical quality and functional correctness throughout development.</li>
+                            <li><strong>Code Reviews:</strong> Peer examination of code changes to improve quality, maintain coding standards, and facilitate knowledge sharing across the development team.</li>
+                            <li><strong>Daily Coordination:</strong> Brief synchronization meetings to align team efforts, identify and resolve impediments quickly, and maintain visibility of progress against sprint goals.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="decision-gate">
+                        <strong>Decision Gate:</strong> Feature Acceptance / Demo Approval
+                    </div>
+                </div>
+                
+                <div class="process-phase">
+                    <h5>3. Deployment & Closure <span class="citation prince2">PRINCE2: pp.194-204</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Project Manager</span>
+                        <span class="role-badge">Operations Team</span>
+                        <span class="role-badge">End Users</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>User Acceptance Testing</td>
+                                <td>UAT Sign-off</td>
+                                <td>1-2 weeks</td>
+                                <td><span class="citation prince2">PRINCE2: Managing Product Delivery, p.183</span></td>
+                            </tr>
+                            <tr>
+                                <td>Deployment Preparation</td>
+                                <td>Deployment Plan, Rollback Strategy</td>
+                                <td>3-5 days</td>
+                                <td><span class="citation iso">ISO 21502: 6.13, p.31</span></td>
+                            </tr>
+                            <tr>
+                                <td>Production Release</td>
+                                <td>Release Notes, Deployment Report</td>
+                                <td>1-2 days</td>
+                                <td><span class="citation prince2">PRINCE2: Product Delivery, p.185</span></td>
+                            </tr>
+                            <tr>
+                                <td>Knowledge Transfer</td>
+                                <td>Training Materials, Support Documentation</td>
+                                <td>3-5 days</td>
+                                <td><span class="citation pmbok">PMBOK: Value Domain, p.103</span></td>
+                            </tr>
+                            <tr>
+                                <td>Project Closure</td>
+                                <td>Lessons Learned, Project Closure Report</td>
+                                <td>2-3 days</td>
+                                <td><span class="citation prince2">PRINCE2: Closing a Project, p.199</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Deployment & Closure Activities:</h6>
+                        <ul>
+                            <li><strong>User Acceptance Testing:</strong> Formal validation of the software by end users to verify it meets business requirements and functions correctly in real-world scenarios before final acceptance.</li>
+                            <li><strong>Deployment Preparation:</strong> Comprehensive planning for the transition to production, including environment configuration, data migration planning, and establishing fallback procedures.</li>
+                            <li><strong>Production Release:</strong> Controlled implementation of the solution into the production environment, with careful monitoring and validation of system functionality post-deployment.</li>
+                            <li><strong>Knowledge Transfer:</strong> Structured handover of information, skills, and documentation to operational teams and end users to ensure effective ongoing use and support of the system.</li>
+                            <li><strong>Project Closure:</strong> Formal completion of the project including financial closure, archiving of documentation, capturing lessons learned, and releasing project resources.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    
+    return html;
+}
+
+// Innovative Product Development Process
+function generateInnovativeProductProcess(complexity, duration, teamSize, constraints) {
+    // Tailor the process based on inputs
+    const highUncertainty = complexity === 'high';
+    const needsGovernance = constraints.includes('compliance') || constraints.includes('risk');
+    
+    let html = `
+        <div class="process-result-container">
+            <h3>Innovative Product Development Process</h3>
+            <p class="intro-card">This hybrid adaptive process balances innovation, iteration and stakeholder management for 
+            R&D-heavy projects with uncertain outcomes and approximately 1 year duration.</p>
+            
+            <div class="process-diagram">
+                <h4>Process Overview</h4>
+                <div class="diagram-container" id="innovation-process-diagram">
+                    <!-- Diagram will be rendered here -->
+                </div>
+            </div>
+            
+            <div class="tailoring-justification">
+                <h4>Tailoring Approach</h4>
+                <p>This process combines elements from multiple standards to create a hybrid approach that supports innovation:</p>
+                <ul>
+                    <li><span class="citation pmbok">PMBOK 7</span> Uncertainty Domain (p.129-144) - Managing innovative projects</li>
+                    <li><span class="citation prince2">PRINCE2</span> Product-based planning (p.85-91) - Focusing on deliverables</li>
+                    <li><span class="citation iso">ISO 21502</span> Benefits realization (p.21-22) - Ensuring business value</li>
+                </ul>
+                <p>Key tailoring decisions:</p>
+                <ul>
+                    <li>Stage-gate approach with iterative development cycles within each stage</li>
+                    <li>${highUncertainty ? 'Frequent go/no-go decision points' : 'Milestone-based progress evaluation'}</li>
+                    <li>${needsGovernance ? 'Risk-focused governance structure' : 'Innovation-focused governance'}</li>
+                </ul>
+            </div>
+            
+            <div class="process-phases">
+                <h4>Process Phases and Activities</h4>
+                
+                <div class="process-phase">
+                    <h5>1. Discovery & Conceptualization <span class="citation pmbok">PMBOK 7: pp.39-46</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Innovation Lead</span>
+                        <span class="role-badge">Product Owner</span>
+                        <span class="role-badge">R&D Team</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Market Research & Analysis</td>
+                                <td>Market Analysis Report</td>
+                                <td>2-4 weeks</td>
+                                <td><span class="citation pmbok">PMBOK: Stakeholder Domain, p.40</span></td>
+                            </tr>
+                            <tr>
+                                <td>Ideation Workshops</td>
+                                <td>Concept Catalog, Feasibility Assessment</td>
+                                <td>1-2 weeks</td>
+                                <td><span class="citation iso">ISO 21502: 6.3, p.17</span></td>
+                            </tr>
+                            <tr>
+                                <td>Opportunity Assessment</td>
+                                <td>Business Opportunity Document</td>
+                                <td>1-2 weeks</td>
+                                <td><span class="citation prince2">PRINCE2: Business Case Theme, p.79</span></td>
+                            </tr>
+                            <tr>
+                                <td>Technology Scan</td>
+                                <td>Technology Assessment Report</td>
+                                <td>1-2 weeks</td>
+                                <td><span class="citation pmbok">PMBOK: Uncertainty Domain, p.132</span></td>
+                            </tr>
+                            <tr>
+                                <td>Initial Business Modeling</td>
+                                <td>Business Model Canvas, Value Proposition</td>
+                                <td>1 week</td>
+                                <td><span class="citation iso">ISO 21502: 7.2.2, p.16</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Discovery & Conceptualization Activities:</h6>
+                        <ul>
+                            <li><strong>Market Research & Analysis:</strong> Comprehensive examination of market trends, customer needs, and competitive landscape to identify viable product opportunities and validate market demand.</li>
+                            <li><strong>Ideation Workshops:</strong> Collaborative sessions using design thinking techniques to generate innovative product concepts and evaluate their potential through creative problem-solving approaches.</li>
+                            <li><strong>Opportunity Assessment:</strong> Structured evaluation of identified opportunities against organizational capabilities, market potential, and strategic alignment to select the most promising concepts.</li>
+                            <li><strong>Technology Scan:</strong> Systematic review of available and emerging technologies that could enable innovation, including assessment of technical feasibility and potential implementation challenges.</li>
+                            <li><strong>Initial Business Modeling:</strong> Development of preliminary business models to define the value proposition, revenue streams, cost structures, and key partnerships necessary for concept viability.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="decision-gate">
+                        <strong>Decision Gate:</strong> Concept Selection & Initial Funding
+                    </div>
+                </div>
+                
+                <div class="process-phase">
+                    <h5>2. Prototyping & Validation <span class="citation prince2">PRINCE2: pp.85-91</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Product Manager</span>
+                        <span class="role-badge">Design Team</span>
+                        <span class="role-badge">Test Users</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rapid Prototyping Cycles</td>
+                                <td>Functional Prototypes, Iteration Reports</td>
+                                <td>2-4 weeks per cycle</td>
+                                <td><span class="citation pmbok">PMBOK: Development Approach Domain, p.51</span></td>
+                            </tr>
+                            <tr>
+                                <td>User Feedback Collection</td>
+                                <td>User Testing Results, Insights Report</td>
+                                <td>1-2 weeks</td>
+                                <td><span class="citation iso">ISO 21502: 8.2.5, p.24</span></td>
+                            </tr>
+                            <tr>
+                                <td>MVP Development</td>
+                                <td>Minimum Viable Product, Feature List</td>
+                                <td>4-8 weeks</td>
+                                <td><span class="citation pmbok">PMBOK: Development Approach Domain, p.53</span></td>
+                            </tr>
+                            <tr>
+                                <td>Technical Feasibility Testing</td>
+                                <td>Technical Validation Report</td>
+                                <td>2-3 weeks</td>
+                                <td><span class="citation iso">ISO 21502: 6.10.3, p.28</span></td>
+                            </tr>
+                            <tr>
+                                <td>Intellectual Property Assessment</td>
+                                <td>IP Strategy, Patent Search Results</td>
+                                <td>2-3 weeks</td>
+                                <td><span class="citation prince2">PRINCE2: Risk Theme, p.108</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Prototyping & Validation Activities:</h6>
+                        <ul>
+                            <li><strong>Rapid Prototyping Cycles:</strong> Iterative creation of increasingly refined product versions to test specific features and concepts, enabling fast learning cycles and design evolution before full development.</li>
+                            <li><strong>User Feedback Collection:</strong> Structured gathering of user reactions and insights through usability testing, interviews, and observations to validate assumptions and refine the product concept.</li>
+                            <li><strong>MVP Development:</strong> Creation of a minimum viable product with just enough features to validate the core value proposition with early adopters while minimizing development investment.</li>
+                            <li><strong>Technical Feasibility Testing:</strong> Rigorous assessment of the technical viability of proposed solutions, including performance testing, scalability analysis, and identification of technical constraints.</li>
+                            <li><strong>Intellectual Property Assessment:</strong> Evaluation of the innovation's patentability, existing IP landscape, and development of an appropriate IP protection strategy to secure competitive advantage.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="decision-gate">
+                        <strong>Decision Gate:</strong> Prototype Validation & Development Approval
+                    </div>
+                </div>
+                
+                <div class="process-phase">
+                    <h5>3. Market Launch & Feedback <span class="citation iso">ISO 21502: pp.28-30</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Product Owner</span>
+                        <span class="role-badge">Marketing Team</span>
+                        <span class="role-badge">Customer Support</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Market Release Strategy</td>
+                                <td>Go-to-Market Plan, Launch Timeline</td>
+                                <td>3-4 weeks</td>
+                                <td><span class="citation prince2">PRINCE2: Managing Product Delivery, p.183</span></td>
+                            </tr>
+                            <tr>
+                                <td>Market Release</td>
+                                <td>Released Product, Launch Report</td>
+                                <td>1-2 weeks</td>
+                                <td><span class="citation pmbok">PMBOK: Delivery Domain, p.102</span></td>
+                            </tr>
+                            <tr>
+                                <td>Post-Launch Monitoring</td>
+                                <td>Performance Dashboard, Customer Feedback Analysis</td>
+                                <td>4-8 weeks</td>
+                                <td><span class="citation pmbok">PMBOK: Measurement Domain, p.112</span></td>
+                            </tr>
+                            <tr>
+                                <td>Continuous Product Improvement</td>
+                                <td>Product Roadmap, Enhancement Backlog</td>
+                                <td>Ongoing (3-6 months)</td>
+                                <td><span class="citation iso">ISO 21502: 8.2.10, p.27</span></td>
+                            </tr>
+                            <tr>
+                                <td>Benefits Realization Assessment</td>
+                                <td>Benefits Realization Report</td>
+                                <td>2-4 weeks</td>
+                                <td><span class="citation prince2">PRINCE2: Closing a Project, p.199</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Market Launch & Feedback Activities:</h6>
+                        <ul>
+                            <li><strong>Market Release Strategy:</strong> Development of a comprehensive plan for product introduction, including target market segments, positioning, pricing strategy, and marketing communications approach.</li>
+                            <li><strong>Market Release:</strong> Coordinated execution of the product launch across marketing, sales, distribution, and customer support functions to ensure successful market entry.</li>
+                            <li><strong>Post-Launch Monitoring:</strong> Systematic tracking of market adoption, customer usage patterns, and product performance metrics to evaluate launch success and identify improvement opportunities.</li>
+                            <li><strong>Continuous Product Improvement:</strong> Ongoing refinement of the product based on market feedback, user behavior analysis, and emerging competitive threats to maintain market relevance.</li>
+                            <li><strong>Benefits Realization Assessment:</strong> Evaluation of actual benefits achieved against those projected in the business case, including financial returns, market share gains, and strategic objectives.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    
+    return html;
+}
+
+// Large Government Project Process
+function generateGovernmentProjectProcess(complexity, duration, teamSize, constraints) {
+    // Tailor the process based on inputs
+    const highComplexity = complexity === 'high';
+    const largeTeam = teamSize === 'large';
+    
+    let html = `
+        <div class="process-result-container">
+            <h3>Large Government Project Process</h3>
+            <p class="intro-card">This comprehensive process covers governance, compliance, procurement, risk management and reporting for 
+            large government projects with civil, electrical and IT components and a 2-year duration.</p>
+            
+            <div class="process-diagram">
+                <h4>Process Overview</h4>
+                <div class="diagram-container" id="government-process-diagram">
+                    <!-- Diagram will be rendered here -->
+                </div>
+            </div>
+            
+            <div class="tailoring-justification">
+                <h4>Tailoring Approach</h4>
+                <p>This process implements a rigorous governance framework based on:</p>
+                <ul>
+                    <li><span class="citation pmbok">PMBOK 7</span> Measurement Domain (p.109-126) - For comprehensive reporting</li>
+                    <li><span class="citation prince2">PRINCE2</span> Organization Theme (p.33-55) - For governance structure</li>
+                    <li><span class="citation iso">ISO 21502</span> Governance framework (p.10-14) - For organizational alignment</li>
+                </ul>
+                <p>Key tailoring decisions:</p>
+                <ul>
+                    <li>Comprehensive documentation to satisfy regulatory requirements</li>
+                    <li>${highComplexity ? 'Phased approach with major milestones' : 'Staged approach with clear deliverables'}</li>
+                    <li>${largeTeam ? 'Multi-level governance structure' : 'Streamlined governance structure'}</li>
+                </ul>
+            </div>
+            
+            <div class="process-phases">
+                <h4>Process Phases and Activities</h4>
+                
+                <div class="process-phase">
+                    <h5>1. Initiation & Concept Development <span class="citation prince2">PRINCE2: pp.147-159</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Executive Sponsor</span>
+                        <span class="role-badge">Project Director</span>
+                        <span class="role-badge">Legal Advisor</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Business Case Development</td>
+                                <td>Detailed Business Case, Economic Analysis</td>
+                                <td>4-6 weeks</td>
+                                <td><span class="citation prince2">PRINCE2: Business Case Theme, p.77</span></td>
+                            </tr>
+                            <tr>
+                                <td>Regulatory Analysis</td>
+                                <td>Compliance Requirements Document</td>
+                                <td>3-4 weeks</td>
+                                <td><span class="citation iso">ISO 21502: 5.2, p.6</span></td>
+                            </tr>
+                            <tr>
+                                <td>Feasibility Studies</td>
+                                <td>Technical & Financial Feasibility Reports</td>
+                                <td>6-8 weeks</td>
+                                <td><span class="citation pmbok">PMBOK: Planning Domain, p.70</span></td>
+                            </tr>
+                            <tr>
+                                <td>Stakeholder Engagement Planning</td>
+                                <td>Stakeholder Engagement Strategy</td>
+                                <td>2-3 weeks</td>
+                                <td><span class="citation pmbok">PMBOK: Stakeholder Domain, p.41</span></td>
+                            </tr>
+                            <tr>
+                                <td>Governance Framework Establishment</td>
+                                <td>Project Governance Charter, Accountability Matrix</td>
+                                <td>3-4 weeks</td>
+                                <td><span class="citation prince2">PRINCE2: Organization Theme, p.35</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Initiation & Concept Development Activities:</h6>
+                        <ul>
+                            <li><strong>Business Case Development:</strong> Creation of a comprehensive economic justification for the project, including cost-benefit analysis, ROI projections, and alignment with government strategic priorities.</li>
+                            <li><strong>Regulatory Analysis:</strong> Detailed examination of all applicable laws, regulations, and government policies that affect the project, ensuring compliance requirements are fully documented.</li>
+                            <li><strong>Feasibility Studies:</strong> Multi-disciplinary assessment of the project's technical, economic, legal, operational, and scheduling feasibility to validate project viability before major commitments.</li>
+                            <li><strong>Stakeholder Engagement Planning:</strong> Strategic identification of key stakeholders across government departments, public interest groups, and affected communities with plans for appropriate consultation and involvement.</li>
+                            <li><strong>Governance Framework Establishment:</strong> Development of robust project governance structures with clear roles, responsibilities, reporting lines, and decision-making authorities to ensure proper oversight.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="decision-gate">
+                        <strong>Decision Gate:</strong> Project Authorization & Initial Funding
+                    </div>
+                </div>
+                
+                <div class="process-phase">
+                    <h5>2. Planning & Design <span class="citation pmbok">PMBOK 7: pp.67-78</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Project Manager</span>
+                        <span class="role-badge">Design Engineers</span>
+                        <span class="role-badge">Procurement Officer</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Requirements Specification</td>
+                                <td>Detailed Requirements Document</td>
+                                <td>6-8 weeks</td>
+                                <td><span class="citation iso">ISO 21502: 8.2.2, p.23</span></td>
+                            </tr>
+                            <tr>
+                                <td>Procurement Planning</td>
+                                <td>Procurement Strategy, RFP Templates</td>
+                                <td>4-6 weeks</td>
+                                <td><span class="citation iso">ISO 21502: 8.2.9, p.26</span></td>
+                            </tr>
+                            <tr>
+                                <td>Detailed Project Planning</td>
+                                <td>Integrated Project Plan, WBS</td>
+                                <td>6-8 weeks</td>
+                                <td><span class="citation pmbok">PMBOK: Planning Domain, p.73</span></td>
+                            </tr>
+                            <tr>
+                                <td>Risk Management Planning</td>
+                                <td>Risk Register, Risk Response Plans</td>
+                                <td>3-4 weeks</td>
+                                <td><span class="citation prince2">PRINCE2: Risk Theme, p.105</span></td>
+                            </tr>
+                            <tr>
+                                <td>Quality Management Planning</td>
+                                <td>Quality Management Plan, Acceptance Criteria</td>
+                                <td>3-4 weeks</td>
+                                <td><span class="citation iso">ISO 21502: 8.2.6, p.24</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Planning & Design Activities:</h6>
+                        <ul>
+                            <li><strong>Requirements Specification:</strong> Comprehensive documentation of functional, technical, and performance requirements, developed through stakeholder consultation and formal approval processes.</li>
+                            <li><strong>Procurement Planning:</strong> Development of strategies for supplier selection, contract types, and procurement scheduling in compliance with government procurement regulations and transparency requirements.</li>
+                            <li><strong>Detailed Project Planning:</strong> Creation of comprehensive integrated plans covering scope, schedule, and resources with appropriate milestones, dependencies, and critical path analysis for multi-year government projects.</li>
+                            <li><strong>Risk Management Planning:</strong> Systematic identification, assessment, and response planning for project risks, with particular emphasis on political, public scrutiny, and cross-agency coordination risks.</li>
+                            <li><strong>Quality Management Planning:</strong> Development of quality standards, assurance processes, and control measures to ensure deliverables meet government regulations and public infrastructure requirements.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="decision-gate">
+                        <strong>Decision Gate:</strong> Design Approval & Full Project Funding
+                    </div>
+                </div>
+                
+                <div class="process-phase">
+                    <h5>3. Execution & Monitoring <span class="citation pmbok">PMBOK 7: pp.95-126</span></h5>
+                    
+                    <div class="roles-container">
+                        <strong>Key Roles:</strong>
+                        <span class="role-badge">Project Manager</span>
+                        <span class="role-badge">Construction Manager</span>
+                        <span class="role-badge">Quality Assurance</span>
+                    </div>
+                    
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Deliverables</th>
+                                <th>Timeframe</th>
+                                <th>Standards Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Civil Construction</td>
+                                <td>Construction Progress Reports</td>
+                                <td>12-18 months</td>
+                                <td><span class="citation pmbok">PMBOK: Delivery Domain, p.97</span></td>
+                            </tr>
+                            <tr>
+                                <td>Progress Monitoring & Reporting</td>
+                                <td>Status Reports, Earned Value Reports</td>
+                                <td>Ongoing (weekly/monthly)</td>
+                                <td><span class="citation pmbok">PMBOK: Measurement Domain, p.115</span></td>
+                            </tr>
+                            <tr>
+                                <td>Contract Administration</td>
+                                <td>Vendor Performance Reports, Contract Change Documentation</td>
+                                <td>Ongoing (monthly)</td>
+                                <td><span class="citation prince2">PRINCE2: Change Theme, p.94</span></td>
+                            </tr>
+                            <tr>
+                                <td>Compliance Verification</td>
+                                <td>Compliance Audit Reports, Regulatory Inspections</td>
+                                <td>Quarterly</td>
+                                <td><span class="citation iso">ISO 21502: 6.11, p.29</span></td>
+                            </tr>
+                            <tr>
+                                <td>Stakeholder Communication</td>
+                                <td>Stakeholder Briefings, Public Communications</td>
+                                <td>Monthly</td>
+                                <td><span class="citation pmbok">PMBOK: Stakeholder Domain, p.43</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="activity-explanation">
+                        <h6>Execution & Monitoring Activities:</h6>
+                        <ul>
+                            <li><strong>Civil Construction:</strong> Managed implementation of physical infrastructure components according to approved plans and specifications, with appropriate safety measures and quality controls.</li>
+                            <li><strong>Progress Monitoring & Reporting:</strong> Systematic tracking of project performance against baselines using earned value management and other government-approved metrics for transparent accountability.</li>
+                            <li><strong>Contract Administration:</strong> Active management of contractor relationships, deliverable verification, payment processing, and formal change control in accordance with government procurement regulations.</li>
+                            <li><strong>Compliance Verification:</strong> Ongoing assessment of project activities against regulatory requirements, environmental standards, and government policies through formal audits and inspections.</li>
+                            <li><strong>Stakeholder Communication:</strong> Regular, transparent reporting to legislative bodies, oversight committees, affected communities, and the public regarding project progress, challenges, and impacts.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="activity-explanation">
+                        <h6>Project Closure Activities:</h6>
+                        <ul>
+                            <li><strong>Formal Acceptance:</strong> Structured process for official acceptance of all deliverables by the appropriate government authorities, with documentation of any conditions or exceptions.</li>
+                            <li><strong>Financial Closure:</strong> Completion of all financial transactions, reconciliation of budgets, finalization of grants or funding allocations, and preparation of final financial statements.</li>
+                            <li><strong>Documentation Archiving:</strong> Systematic cataloging and secure storage of all project documentation according to government record-keeping requirements for audit and historical purposes.</li>
+                            <li><strong>Lessons Learned Analysis:</strong> Comprehensive review of project successes, challenges, and improvement opportunities to inform future government initiatives and refine institutional knowledge.</li>
+                            <li><strong>Benefits Evaluation:</strong> Assessment of achieved outcomes against the original business case to demonstrate public value and accountability for taxpayer resources.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="decision-gate">
+                        <strong>Decision Gate:</strong> Project Closure
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    
+    return html;
+}
+
+function generateDetailedProcess() {
+    const projectType = document.getElementById('project-type').value;
+    // Set default values based on the project type
+    let complexity, duration, teamSize;
+    
+    if (projectType === 'software') {
+        complexity = 'low';
+        duration = 'short';
+        teamSize = 'small';
+    } else if (projectType === 'innovation') {
+        complexity = 'medium';
+        duration = 'medium';
+        teamSize = 'medium';
+    } else if (projectType === 'government') {
+        complexity = 'high';
+        duration = 'long';
+        teamSize = 'large';
+    } else {
+        // Fallback to any existing values or defaults
+        complexity = document.getElementById('project-complexity') ? document.getElementById('project-complexity').value : document.getElementById('complexity')?.value || 'medium';
+        duration = document.getElementById('project-duration') ? document.getElementById('project-duration').value : document.getElementById('project-size')?.value || 'medium';
+        teamSize = document.getElementById('team-size') ? document.getElementById('team-size').value : 'medium';
+    }
+    
+    // Get selected constraints
+    const constraints = [];
+    document.querySelectorAll('input[name="constraints"]:checked').forEach(checkbox => {
+        constraints.push(checkbox.value);
+    });
+    
+    let processHTML = '';
+    
+    // Generate process based on selected project type
+    switch(projectType) {
+        case 'software':
+            processHTML = generateSoftwareDevelopmentProcess(complexity, duration, teamSize, constraints);
+            break;
+        case 'innovation':
+            processHTML = generateInnovativeProductProcess(complexity, duration, teamSize, constraints);
+            break;
+        case 'government':
+            processHTML = generateGovernmentProjectProcess(complexity, duration, teamSize, constraints);
+            break;
+        // Add compatibility with the original UI values
+        case 'construction':
+            processHTML = generateGovernmentProjectProcess(complexity, duration, teamSize, constraints);
+            break;
+        case 'research':
+            processHTML = generateInnovativeProductProcess(complexity, duration, teamSize, constraints);
+            break;
+        case 'event':
+            processHTML = generateSoftwareDevelopmentProcess(complexity, duration, teamSize, constraints);
+            break;
+        default:
+            processHTML = '<p>Please select a project type.</p>';
+    }
+    
+    // Add heading to introduce Phase 2 for all processes
+    processHTML = `
+    <h3>Process Design Document</h3>
+    <div class="intro-card">
+        <p><strong>Comprehensive Project Management Process Design</strong></p>
+        <p>This document provides tailored processes based on integrated best practices from PMBOK 7th Edition, PRINCE2, and ISO 21502/21500 standards. Each design is specifically adapted to the unique requirements of the selected project scenario.</p>
+        
+        <div class="process-doc-features">
+            <h6>This Process Design Document Contains:</h6>
+            <ul>
+                <li><strong>Tailored Processes:</strong> Customized workflows for software development, innovation, or government project scenarios</li>
+                <li><strong>Standards Integration:</strong> Justified approaches with direct references to industry standards</li>
+                <li><strong>Process Diagrams:</strong> Visual workflow and phase models to guide implementation</li>
+                <li><strong>Detailed Activity Tables:</strong> Specific activities, deliverables, and standards references for each phase</li>
+                <li><strong>Decision Gates:</strong> Critical checkpoints for project governance and quality assurance</li>
+            </ul>
+        </div>
+    </div>
+    ` + processHTML;
+    
+    // Display the generated process - find the right process-result element
+    // Look for process-result that's inside the process-generator section
+    const processResultElement = document.querySelector('#process-generator #process-result');
+    if (processResultElement) {
+        processResultElement.innerHTML = processHTML;
+    } else {
+        // Fallback to any process-result element
+        document.getElementById('process-result').innerHTML = processHTML;
+    }
+    
+    // Add simple diagram rendering (since we don't have the SVG function)
+    renderProcessDiagrams();
+}
+
+// Render advanced process diagrams with gates and feedback loops
+function renderProcessDiagrams() {
+    // We need a small delay to ensure the DOM is updated
+    setTimeout(() => {
+        // Find all process diagram containers
+        const softwareDiagram = document.getElementById('software-process-diagram');
+        const innovationDiagram = document.getElementById('innovation-process-diagram');
+        const governmentDiagram = document.getElementById('government-process-diagram');
+    
+        // Render Software Development Process Diagram
+        if (softwareDiagram) {
+            softwareDiagram.innerHTML = `
+                <div class="process-flow-diagram">
+                    <div class="process-flow-phase pmbok">Initiation & Planning</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-gate">Project Approval</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-phase prince2">Development & Testing</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-gate">Feature Acceptance</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-phase iso">Deployment & Closure</div>
+                    <div class="process-flow-feedback-arrow">↩</div>
+                </div>
+                <div class="process-reference">
+                    <span class="badge pmbok">PMBOK 7</span>
+                    <span class="badge prince2">PRINCE2</span>
+                    <span class="badge iso">ISO 21502</span>
+                </div>
+            `;
+        }
+        
+        // Render Innovation Process Diagram
+        if (innovationDiagram) {
+            innovationDiagram.innerHTML = `
+                <div class="process-flow-diagram">
+                    <div class="process-flow-phase pmbok">Discovery & Conceptualization</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-gate">Concept Selection</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-phase prince2">Prototyping & Validation</div>
+                    <div class="process-flow-feedback-arrow">↺</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-gate">Prototype Validation</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-phase iso">Market Launch & Feedback</div>
+                </div>
+                <div class="process-reference">
+                    <span class="badge pmbok">PMBOK 7</span>
+                    <span class="badge prince2">PRINCE2</span>
+                    <span class="badge iso">ISO 21502</span>
+                </div>
+            `;
+        }
+        
+        // Render Government Project Process Diagram
+        if (governmentDiagram) {
+            governmentDiagram.innerHTML = `
+                <div class="process-flow-diagram">
+                    <div class="process-flow-phase prince2">Initiation & Concept</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-gate">Project Authorization</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-phase pmbok">Planning & Design</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-gate">Design Approval</div>
+                    <div class="process-flow-arrow">→</div>
+                    <div class="process-flow-phase iso">Execution & Monitoring</div>
+                    <div class="process-flow-gate">Project Closure</div>
+                </div>
+                <div class="process-reference">
+                    <span class="badge pmbok">PMBOK 7</span>
+                    <span class="badge prince2">PRINCE2</span>
+                    <span class="badge iso">ISO 21502</span>
+                </div>
+            `;
+        }
+    }, 100); // Add a small delay of 100ms
+}
+
+// Add styles for process diagrams
+document.addEventListener('DOMContentLoaded', function() {
+    enhanceProcessGenerator();
+    
+    // Auto-generate process on page load with a slight delay to ensure UI is ready
+    setTimeout(() => {
+        generateDetailedProcess();
+    }, 500);
+    
+    // Add styles for process diagrams
+    const style = document.createElement('style');
+    style.textContent = `
+        .process-flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .process-flow-phase {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            min-width: 180px;
+            text-align: center;
+        }
+        
+        .process-flow-phase.pmbok {
+            background-color: #d6eaf8;
+            border: 1px solid #2980b9;
+        }
+        
+        .process-flow-phase.prince2 {
+            background-color: #fadbd8;
+            border: 1px solid #c0392b;
+        }
+        
+        .process-flow-phase.iso {
+            background-color: #d5f5e3;
+            border: 1px solid #27ae60;
+        }
+        
+        .process-flow-arrow {
+            font-size: 24px;
+            color: #666;
+        }
+        
+        .process-flow-feedback-arrow {
+            font-size: 24px;
+            color: #e67e22;
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .process-flow-gate {
+            padding: 8px 15px;
+            background: #f1f1f1;
+            border: 1px dashed #777;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #555;
+            margin: 0 5px;
+            text-align: center;
+        }
+        
+        .process-reference {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .badge.pmbok {
+            background-color: #d6eaf8;
+            color: #2980b9;
+        }
+        
+        .badge.prince2 {
+            background-color: #fadbd8;
+            color: #c0392b;
+        }
+        
+        .badge.iso {
+            background-color: #d5f5e3;
+            color: #27ae60;
+        }
+        
+        @media (max-width: 768px) {
+            .process-flow-diagram {
+                flex-direction: column;
+            }
+            
+            .process-flow-arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+            
+            .process-flow-feedback-arrow {
+                position: static;
+                transform: rotate(-90deg);
+                margin: 10px 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Add responsive header styles
+    const headerStyle = document.createElement('style');
+    headerStyle.textContent = `
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .logo {
+                margin-bottom: 8px;
+            }
+            
+            nav {
+                width: 100%;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            nav a {
+                font-size: 0.8rem;
+                padding: 5px 8px;
+            }
+            
+            nav a i {
+                margin-right: 2px;
+            }
+        }
+    `;
+    document.head.appendChild(headerStyle);
+});
+
+       
+    </script>
+</body>
+</html>
